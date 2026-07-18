@@ -1,6 +1,5 @@
 ﻿#include <iostream>
 #include <map>
-using namespace std;
 // キャラクター基礎
 class CharacterBase
 {
@@ -11,7 +10,7 @@ public:
     virtual ~CharacterBase() = default;
 
 public:
-    map<int, int>map;
+    virtual const char* type() = 0;
 };
 
 
@@ -25,7 +24,7 @@ public:
     virtual ~Player() = default;
 
 public:
-    const char* type() ？ {
+    const char* type() override {
         return "味方です";
     }
 };
@@ -40,7 +39,7 @@ public:
     virtual ~Enemy() = default;
 
 public:
-    const char* type() ？ {
+    const char* type() override {
         return "敵です";
     }
 };
@@ -51,11 +50,11 @@ int main()
 {
     // コンテナを埋める
     std::map<int, CharacterBase*> map;
-    map.emplace(0, ？);
-    map.emplace(1, ？);
-    map.emplace(2, ？);
-    map.emplace(3, ？);
-    map.emplace(4, ？);
+    map.emplace(0,new Player());
+    map.emplace(1,new Enemy());
+    map.emplace(2,new Player());
+    map.emplace(3,new Enemy());
+    map.emplace(4,new Enemy());
 
     // 種類を表示する
     for (std::map<int, CharacterBase*>::iterator it = map.begin(); it != map.end(); ++it)
@@ -64,8 +63,10 @@ int main()
     }
 
     // コンテナ中身のインスタンス削除も忘れずにする
-    ？
-
+    for (std::map<int, CharacterBase*>::iterator it = map.begin(); it != map.end(); ++it)
+    {
+        delete it->second;
+    }
         // コンテナをすべて破棄する
         map.clear();
 }
